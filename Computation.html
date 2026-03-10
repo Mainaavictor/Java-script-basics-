@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tile Calculator</title>
+</head>
+<body>
+    <h1>Tile Calculator for Computer Lab</h1>
+    <p>The lab is 15 meters long and 10 meters wide, but you can enter custom dimensions.</p>
+    <label for="length">Enter length (meters):</label>
+    <input type="number" id="length" value="15"><br><br>
+    <label for="width">Enter width (meters):</label>
+    <input type="number" id="width" value="10"><br><br>
+    <button onclick="calculateTiles()">Calculate Tiles</button>
+    <p id="result"></p>
+
+    <script>
+        function calculateTiles() {
+            var length = parseFloat(document.getElementById('length').value);
+            var width = parseFloat(document.getElementById('width').value);
+            if (length > 0 && width > 0) {
+                var area = length * width;
+                var tileArea = 0.36;
+                var tiles = Math.ceil(area / tileArea);
+                document.getElementById('result').innerText = 'Area: ' + area + ' m². Number of tiles required: ' + tiles;
+            } else {
+                document.getElementById('result').innerText = 'Please enter valid positive numbers for length and width.';
+            }
+        }
+    </script>
+</body>
+</html>

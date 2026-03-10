@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>First Script</title>
+        <script type="text/javascript">
+            var birthYear = prompt("Enter your birth year:");
+            if (birthYear) {
+                var currentYear = new Date().getFullYear();
+                var age = currentYear - parseInt(birthYear);
+                alert("Your age is: " + age);
+            } else {
+                alert("You cancelled the operation");
+            }
+        </script>
+    </head>
+    <body></body>
+</html>

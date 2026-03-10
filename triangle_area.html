@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Triangle Area Calculator</title>
+</head>
+<body>
+    <h1>Triangle Area using Heron's Formula</h1>
+    <label for="sideA">Side a:</label>
+    <input type="number" id="sideA" step="0.001"><br><br>
+    <label for="sideB">Side b:</label>
+    <input type="number" id="sideB" step="0.001"><br><br>
+    <label for="sideC">Side c:</label>
+    <input type="number" id="sideC" step="0.001"><br><br>
+    <button onclick="calculateArea()">Compute Area</button>
+    <p id="result"></p>
+
+    <script>
+        function calculateArea() {
+            var a = parseFloat(document.getElementById('sideA').value);
+            var b = parseFloat(document.getElementById('sideB').value);
+            var c = parseFloat(document.getElementById('sideC').value);
+            if (a > 0 && b > 0 && c > 0) {
+                var s = (a + b + c) / 2;
+                var area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+                if (isNaN(area)) {
+                    document.getElementById('result').innerText = 'The given sides do not form a valid triangle.';
+                } else {
+                    document.getElementById('result').innerText = 'Area: ' + area.toFixed(3) + ' square units';
+                }
+            } else {
+                document.getElementById('result').innerText = 'Please enter positive values for all sides.';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Net Salary Calculator</title>
+</head>
+<body>
+    <h1>Net Salary from Gross Pay</h1>
+    <label for="gross">Enter gross pay:</label>
+    <input type="number" id="gross" step="0.01"><br><br>
+    <button onclick="calculateNetSalary()">Calculate Net Salary</button>
+    <p id="result"></p>
+
+    <script>
+        function calculateNetSalary() {
+            var gross = parseFloat(document.getElementById('gross').value);
+            if (isNaN(gross) || gross < 0) {
+                document.getElementById('result').innerText = 'Please enter a valid gross pay amount.';
+                return;
+            }
+            var tax = 0.25 * gross;
+            var nssf = 250;
+            var nhif = 320;
+            var net = gross - (tax + nssf + nhif);
+            document.getElementById('result').innerHTML =
+                '<p>Gross Pay: ' + gross.toFixed(2) + '</p>' +
+                '<p>Tax (25%): ' + tax.toFixed(2) + '</p>' +
+                '<p>NSSF: ' + nssf.toFixed(2) + '</p>' +
+                '<p>NHIF: ' + nhif.toFixed(2) + '</p>' +
+                '<p><strong>Net Salary: ' + net.toFixed(2) + '</strong></p>';
+        }
+    </script>
+</body>
+</html>

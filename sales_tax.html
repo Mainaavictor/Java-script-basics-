@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Sales Tax Report</title>
+</head>
+<body>
+    <h1>Sales Tax Calculator</h1>
+    <label for="totalSales">Enter total sales for the month:</label>
+    <input type="number" id="totalSales" step="0.01"><br><br>
+    <button onclick="computeTax()">Compute Taxes</button>
+    <div id="output"></div>
+
+    <script>
+        function computeTax() {
+            var sales = parseFloat(document.getElementById('totalSales').value);
+            if (isNaN(sales) || sales < 0) {
+                document.getElementById('output').innerText = 'Please enter a valid sales amount.';
+                return;
+            }
+            var stateRate = 0.05;
+            var countyRate = 0.025;
+            var stateTax = sales * stateRate;
+            var countyTax = sales * countyRate;
+            var totalTax = stateTax + countyTax;
+            document.getElementById('output').innerHTML =
+                '<p>County Sales Tax: ' + countyTax.toFixed(2) + '</p>' +
+                '<p>State Sales Tax: ' + stateTax.toFixed(2) + '</p>' +
+                '<p>Total Sales Tax: ' + totalTax.toFixed(2) + '</p>';
+        }
+    </script>
+</body>
+</html>

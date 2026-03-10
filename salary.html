@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Salary Calculator - Kamonjo Ltd</title>
+</head>
+<body>
+    <h1>Employee Salary Calculator</h1>
+    <label for="hours">Enter number of hours worked:</label>
+    <input type="number" id="hours"><br><br>
+    <label for="rate">Enter hourly rate:</label>
+    <input type="number" id="rate"><br><br>
+    <button onclick="calculateSalary()">Calculate Salary</button>
+    <div id="result"></div>
+
+    <script>
+        function calculateSalary() {
+            var hours = parseFloat(document.getElementById('hours').value);
+            var rate = parseFloat(document.getElementById('rate').value);
+            var lunchAllowance = 200;
+            if (hours > 0 && rate > 0) {
+                var basicSalary = hours * rate;
+                var grossSalary = basicSalary + lunchAllowance;
+                var tax = 0.30 * grossSalary;
+                var netPay = grossSalary - tax;
+                document.getElementById('result').innerHTML = 
+                    '<p>Basic Salary: ' + basicSalary.toFixed(2) + '</p>' +
+                    '<p>Lunch Allowance: ' + lunchAllowance + '</p>' +
+                    '<p>Gross Salary: ' + grossSalary.toFixed(2) + '</p>' +
+                    '<p>Income Tax (30%): ' + tax.toFixed(2) + '</p>' +
+                    '<p>Net Pay: ' + netPay.toFixed(2) + '</p>';
+            } else {
+                document.getElementById('result').innerHTML = 'Please enter valid positive numbers for hours and rate.';
+            }
+        }
+    </script>
+</body>
+</html></content>
+<parameter name="filePath">c:\Users\ADMIN\OneDrive\Desktop\class Tuesday pracs\salary.html
